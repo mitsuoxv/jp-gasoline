@@ -31,7 +31,7 @@ library(tidyquant)
 theme_set(theme_light())
 ```
 
-Updated: 2026-12-01
+Updated: 2026-12-03
 
 ## Weekly update
 
@@ -44,7 +44,7 @@ every Wednesday, usually. Sometimes, due to holidays, target dates and
 publishing dates are delayed.
 
 ``` r
-retail <- read_excel("data/261126s5.xlsx", 
+retail <- read_excel("data/261202s5.xlsx", 
                      sheet = "レギュラー",
                      col_types = c("text", "date", rep("numeric", 59))) |> 
   select(2:3) |> 
@@ -335,7 +335,8 @@ meti_dubai_weekly <- tribble(
 "2026-10-27", 102.9, # 11-02(Mon) 103.61 * 157.95 / 159
 "2026-11-03", 92.9, # 11-09(Mon) 93.59 * 157.91 / 159
 "2026-11-10", 92.4, # 11-16(Mon) 92.14 * 159.44 / 159
-"2026-11-17", 90.4 # 11-23(Mon) 90.44 * 159.01 / 159
+"2026-11-17", 90.4, # 11-23(Mon) 90.44 * 159.01 / 159
+"2026-11-24", 91.3 # 11-30(Mon) 90.96 * 159.60 / 159
 ) |> 
   fill(price, .direction = "down")
 ```
@@ -606,7 +607,8 @@ meti_subsidy <- tribble(
 "2026-10-27", 51.9,
 "2026-11-03", 36.7,
 "2026-11-10", 29.6,
-"2026-11-17", 27.3
+"2026-11-17", 27.3,
+"2026-11-24", 24.2
 ) |> 
   fill(subsidy, .direction = "down")
 ```
@@ -816,9 +818,6 @@ combo_monthly |>
   theme(axis.text.x = element_text(hjust = -0.5),
         panel.grid.minor.x = element_blank())
 ```
-
-    Warning: Removed 1 row containing missing values or values outside the scale range
-    (`geom_line()`).
 
 ![Margin
 (monthly)](README_files/figure-commonmark/margin_plot_monthly-1.png)
