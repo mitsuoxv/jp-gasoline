@@ -31,7 +31,7 @@ library(tidyquant)
 theme_set(theme_light())
 ```
 
-Updated: 2026-12-03
+Updated: 2026-12-09
 
 ## Weekly update
 
@@ -44,7 +44,7 @@ every Wednesday, usually. Sometimes, due to holidays, target dates and
 publishing dates are delayed.
 
 ``` r
-retail <- read_excel("data/261202s5.xlsx", 
+retail <- read_excel("data/261209s5.xlsx", 
                      sheet = "レギュラー",
                      col_types = c("text", "date", rep("numeric", 59))) |> 
   select(2:3) |> 
@@ -336,7 +336,8 @@ meti_dubai_weekly <- tribble(
 "2026-11-03", 92.9, # 11-09(Mon) 93.59 * 157.91 / 159
 "2026-11-10", 92.4, # 11-16(Mon) 92.14 * 159.44 / 159
 "2026-11-17", 90.4, # 11-23(Mon) 90.44 * 159.01 / 159
-"2026-11-24", 91.3 # 11-30(Mon) 90.96 * 159.60 / 159
+"2026-11-24", 91.3, # 11-30(Mon) 90.96 * 159.60 / 159
+"2026-12-01", 85.0 # 12-07(Mon) 84.32 * 160.36 / 159
 ) |> 
   fill(price, .direction = "down")
 ```
@@ -608,7 +609,8 @@ meti_subsidy <- tribble(
 "2026-11-03", 36.7,
 "2026-11-10", 29.6,
 "2026-11-17", 27.3,
-"2026-11-24", 24.2
+"2026-11-24", 24.2,
+"2026-12-01", 23.2
 ) |> 
   fill(subsidy, .direction = "down")
 ```
